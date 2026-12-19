@@ -38,7 +38,7 @@ header{background:#00463c;color:#fff;padding:calc(env(safe-area-inset-top) + 16p
 </style>
 <header><div class="wrap">
   <div class="nav"><h1>Daily log</h1><button id="prev" aria-label="Previous day">‹</button><button id="today">Today</button><button id="next" aria-label="Next day">›</button></div>
-  <div class="score"><span id="n">0/6</span><span id="verdict">Not logged yet</span></div>
+  <div class="score"><span id="n">0/7</span><span id="verdict">Not logged yet</span></div>
   <div id="date"></div>
 </div></header>
 
@@ -92,7 +92,8 @@ const A=[
  ["gym","Gym","Full: 90 min · Min: 15 min in hostel · Rest on on-call days"],
  ["nutrition","Nutrition goal","Full: protein target hit · Min: protein-first meals"],
  ["meditation","Meditation","Full: 10 min · Min: 5 min"],
- ["reading","Reading","Full: 20 min · Min: 2 pages"]];
+ ["reading","Reading","Full: 20 min · Min: 2 pages"],
+ ["skinhair","Skin & hair","Full: morning + night routine · Min: night routine"]];
 const LBL={full:"Full",min:"Min",rest:"Rest",miss:"Missed"};
 const $=i=>document.getElementById(i);
 const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -114,8 +115,8 @@ const done=v=>v==="full"||v==="min"||v==="rest";
 function draw(){
   const e=days[cur]||{},t=logDay();
   const n=A.filter(([k])=>done(e[k])).length,m=A.filter(([k])=>e[k]==="miss").length,logged=A.filter(([k])=>e[k]).length;
-  $("n").textContent=n+"/6";
-  $("verdict").textContent=!logged?"Not logged yet":n===6?"All six done":m?m+" missed":"On track";
+  $("n").textContent=n+"/"+A.length;
+  $("verdict").textContent=!logged?"Not logged yet":n===A.length?"All done":m?m+" missed":"On track";
   const f=parse(cur).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
   $("date").textContent=(cur===t?"Today · ":"")+f;
   $("next").disabled=cur>=t;$("today").disabled=cur===t;
